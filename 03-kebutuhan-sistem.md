@@ -58,31 +58,16 @@ Berikut adalah daftar Use Case utama sistem:
 ## 3.3 Diagram Use Case
 
 ```mermaid
-graph LR
-    subgraph Actors
-        M((Mahasiswa))
-        S((Staf))
-        A((Admin))
-    end
+sequenceDiagram
+  actor U as Pengguna
+  participant W as Frontend
+  participant B as Backend API
+  participant D as Database
 
-    subgraph Use_Cases
-        UC1(Login)
-        UC2(Lihat Daftar Ruangan)
-        UC4(Buat Booking)
-        UC5(Approve/Reject Booking)
-        UC6(CRUD Ruangan)
-    end
-
-    M --> UC1
-    M --> UC2
-    M --> UC4
-
-    S --> UC1
-    S --> UC2
-    S --> UC5
-
-    A --> UC1
-    A --> UC2
-    A --> UC5
-    A --> UC6
+  U->>W: Ajukan booking ruangan
+  W->>B: Kirim data booking
+  B->>B: Validasi bentrok jadwal
+  B->>D: Simpan booking
+  B-->>W: Respon sukses
+  W-->>U: Status booking
 ```

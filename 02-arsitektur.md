@@ -7,23 +7,12 @@ Sistem ini dibangun menggunakan pendekatan **Client-Server Architecture** dengan
 ### Diagram Konteks Sistem
 
 ```mermaid
-graph TD
-    Client[Browser Pengguna<br>(SPA Frontend)] -->|HTTP Request/JSON| API[Backend API<br>(ASP.NET Core)]
-    API -->|Auth & Validation| Service[Business Logic Layer]
-    Service -->|Query/Command| DB[(Database PostgreSQL)]
-
-    subgraph "Frontend Layer"
-    Client
-    end
-
-    subgraph "Backend Layer"
-    API
-    Service
-    end
-
-    subgraph "Data Layer"
-    DB
-    end
+flowchart LR
+  User[Pengguna] -->|Ajukan booking| Web[Frontend React + Vite]
+  Admin[Admin] -->|Verifikasi/Proses| Web
+  Web -->|API| BE[Backend ASP.NET]
+  BE -->|Query/Write| DB[(SQLite)]
+  BE -->|Swagger UI| Docs[API Docs]
 ```
 
 ## 2.2 Stack Teknologi (Tech Stack)

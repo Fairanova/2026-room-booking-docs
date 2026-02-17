@@ -58,27 +58,31 @@ Berikut adalah daftar Use Case utama sistem:
 ## 3.3 Diagram Use Case
 
 ```mermaid
-usecaseDiagram
-    actor Mahasiswa
-    actor Staf
-    actor Admin
+graph LR
+    subgraph Actors
+        M((Mahasiswa))
+        S((Staf))
+        A((Admin))
+    end
 
-    usecase "UC-01 Login" as UC1
-    usecase "UC-02 Lihat Daftar Ruangan" as UC2
-    usecase "UC-04 Buat Booking" as UC4
-    usecase "UC-05 Approve/Reject Booking" as UC5
-    usecase "UC-06 CRUD Ruangan" as UC6
+    subgraph Use_Cases
+        UC1(Login)
+        UC2(Lihat Daftar Ruangan)
+        UC4(Buat Booking)
+        UC5(Approve/Reject Booking)
+        UC6(CRUD Ruangan)
+    end
 
-    Mahasiswa --> UC1
-    Mahasiswa --> UC2
-    Mahasiswa --> UC4
+    M --> UC1
+    M --> UC2
+    M --> UC4
 
-    Staf --> UC1
-    Staf --> UC2
-    Staf --> UC5
+    S --> UC1
+    S --> UC2
+    S --> UC5
 
-    Admin --> UC1
-    Admin --> UC2
-    Admin --> UC5
-    Admin --> UC6
+    A --> UC1
+    A --> UC2
+    A --> UC5
+    A --> UC6
 ```
